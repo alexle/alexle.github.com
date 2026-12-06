@@ -17,9 +17,8 @@ permalink: /pace-calculator/
     gap: 0.3rem;
   }
 
-  .field-group .time-inputs input { width: 76px; text-align: center; }
+  .field-group .time-inputs input { width: 130px; text-align: center; }
   #distance { width: 260px; }
-  .field-group .time-inputs .sep { color: var(--muted); font-size: 1.2rem; }
 
   .field-group .unit-label {
     min-width: 3rem;
@@ -142,11 +141,7 @@ permalink: /pace-calculator/
   <label>Time</label>
   <div class="inputs">
     <div class="time-inputs">
-      <input type="number" id="time-hr" min="0" placeholder="hr">
-      <span class="sep">:</span>
-      <input type="number" id="time-min" min="0" max="59" placeholder="min">
-      <span class="sep">:</span>
-      <input type="number" id="time-sec" min="0" max="59" placeholder="sec">
+      <input type="text" inputmode="numeric" id="time" placeholder="h:mm:ss">
     </div>
   </div>
 </div>
@@ -155,9 +150,7 @@ permalink: /pace-calculator/
   <label>Pace</label>
   <div class="inputs">
     <div class="time-inputs">
-      <input type="number" id="pace-min" min="0" max="59" placeholder="min">
-      <span class="sep">:</span>
-      <input type="number" id="pace-sec" min="0" max="59" placeholder="sec">
+      <input type="text" inputmode="numeric" id="pace" placeholder="m:ss">
     </div>
     <span class="unit-label" id="pace-unit">/ mi</span>
   </div>
@@ -205,6 +198,7 @@ permalink: /pace-calculator/
   let unit = 'mi';
   const KM_PER_MI = 1.609344;
   const METERS_PER_MI = 1609.344;
+  const MAX_SPEED_MPS = 10.5;
 
   const PRESETS_KM = { '1 Mi': 1.609344, '5K': 5, '10K': 10, 'Half': 21.0975, 'Marathon': 42.195 };
   const PRESETS_MI = { '1 Mi': 1, '5K': 3.10686, '10K': 6.21371, 'Half': 13.1094, 'Marathon': 26.2188 };
@@ -295,17 +289,21 @@ permalink: /pace-calculator/
     });
   }
 
+  function formatTimeDigits(str) {
+    const d = str.replace(/\D/g, '').slice(0, 6);
+    return d.replace(/\B(?=(\d{2})+$)/g, ':');
+  }
+
   function getSeconds(id) {
-    const val = document.getElementById(id).value;
-    return val === '' ? NaN : parseInt(val, 10);
+    return document.getElementById(id).value.split(':').reduce((acc, p) => acc * 60 + Number(p), 0);
   }
 
   function hasPace() {
-    return document.getElementById('pace-min').value !== '' || document.getElementById('pace-sec').value !== '';
+    return document.getElementById('pace').value !== '';
   }
 
   function hasTime() {
-    return document.getElementById('time-hr').value !== '' || document.getElementById('time-min').value !== '' || document.getElementById('time-sec').value !== '';
+    return document.getElementById('time').value !== '';
   }
 
   function hasDist() {
@@ -313,16 +311,11 @@ permalink: /pace-calculator/
   }
 
   function getPaceSec() {
-    const m = getSeconds('pace-min');
-    const s = getSeconds('pace-sec');
-    return (isNaN(m) ? 0 : m) * 60 + (isNaN(s) ? 0 : s);
+    return getSeconds('pace');
   }
 
   function getTimeSec() {
-    const h = getSeconds('time-hr');
-    const m = getSeconds('time-min');
-    const s = getSeconds('time-sec');
-    return (isNaN(h) ? 0 : h) * 3600 + (isNaN(m) ? 0 : m) * 60 + (isNaN(s) ? 0 : s);
+    return getSeconds('time');
   }
 
   function getDist() {
@@ -395,6 +388,12 @@ permalink: /pace-calculator/
       computed = 'distance';
     }
 
+    const metersPerUnit = unit === 'km' ? 1000 : METERS_PER_MI;
+    if (metersPerUnit / paceSec > MAX_SPEED_MPS) {
+      showError('Faster than anyone can run. Check time and pace: 830 means 8:30, 33000 means 3:30:00.');
+      return;
+    }
+
     // Display results
     const resPace = document.getElementById('res-pace');
     const resTime = document.getElementById('res-time');
@@ -436,17 +435,19 @@ permalink: /pace-calculator/
   }
 
   function clearAll() {
-    document.getElementById('pace-min').value = '';
-    document.getElementById('pace-sec').value = '';
-    document.getElementById('time-hr').value = '';
-    document.getElementById('time-min').value = '';
-    document.getElementById('time-sec').value = '';
+    document.getElementById('pace').value = '';
+    document.getElementById('time').value = '';
     document.getElementById('distance').value = '';
     document.getElementById('results-section').style.display = 'none';
     document.getElementById('vdot-section').style.display = 'none';
     document.getElementById('error').style.display = 'none';
     document.querySelectorAll('.presets button').forEach(b => b.classList.remove('selected'));
   }
+
+  ['time', 'pace'].forEach(id => {
+    const input = document.getElementById(id);
+    input.addEventListener('input', () => { input.value = formatTimeDigits(input.value); });
+  });
 
   // Allow Enter key to trigger calculation
   document.addEventListener('keydown', function(e) {
