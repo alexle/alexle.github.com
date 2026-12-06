@@ -1,6 +1,6 @@
 ---
 layout: app
-title: "Zone Finder"
+title: "Lactate Threshold Finder"
 permalink: /zone-finder/
 ---
 
