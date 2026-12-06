@@ -519,7 +519,7 @@ permalink: /zone-finder/
             <div class="inputs custom-dist"><input type="number" min="0" step="any" data-k="custom" placeholder="0.00" value="${r.custom}"><span class="unit-label">${unit}</span></div>
           </div>
           <div class="field-group"><label>Finish time</label>
-            <input type="text" inputmode="numeric" data-k="time" placeholder="21:45" value="${r.time}"></div>
+            <input type="text" inputmode="numeric" data-k="time" placeholder="25:00" value="${r.time}"></div>
           <div class="field-group"><label>Avg heart rate</label>
             <input type="number" min="60" max="230" data-k="hr" placeholder="optional" value="${r.hr}"></div>
         </div>
