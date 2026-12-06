@@ -206,8 +206,6 @@ permalink: /zone-finder/
   .zf table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .zf th { color: var(--muted); font-weight: 400; text-align: left; padding: 0 0 0.4rem; font-size: 0.8rem; }
   .zf td { padding: 0.4rem 0; border-top: 1px solid var(--border); }
-  .zf td.pace { color: var(--thr); text-align: right; font-weight: 500; }
-  .zf th.pace { text-align: right; }
   .zf .c-easy { color: var(--easy); }
   .zf .c-thr { color: var(--thr); }
   .zf .c-hard { color: var(--hard); }
@@ -307,14 +305,6 @@ permalink: /zone-finder/
   </svg>
   <p class="small">The same fast pace, run two ways. An illustration of lactate over time.</p>
 
-  <h3 style="margin-top:1.5rem">Your threshold interval paces</h3>
-  <p class="small">Starting paces on flat ground in good conditions. The shorter the rep, the faster it can be.</p>
-  <table>
-    <thead><tr><th>Rep</th><th>Rest</th><th class="pace" id="int-head">Pace</th></tr></thead>
-    <tbody id="int-body"></tbody>
-  </table>
-  <p class="small">Start at the slow end. Hills, heat, wind, and tired legs make every pace slower, so let effort decide. These paces follow how Norwegian-method runners train. That method comes from elite runners who measure lactate in the session. It is not tested on recreational runners, so treat these as a starting point.</p>
-
   <p class="eyebrow">Other scales</p>
   <h3>The same two lines on other scales</h3>
   <table>
@@ -359,17 +349,6 @@ permalink: /zone-finder/
   const LT2_BAND = 0.03;
   const LT2_BAND_LONG_ONLY = 0.1;
   const HR_FACTOR_BY_MIN = [[8, 1.05], [17, 1.045], [35, 1.025], [60, 1], [90, 0.985], [180, 0.95], [300, 0.92]];
-  const INTERVALS = [
-    { work: '1 min', rest: '30 s', lo: 1.04, hi: 1.07, short: true },
-    { work: '2 min', rest: '30 to 45 s', lo: 1.03, hi: 1.05, short: true },
-    { work: '3 min', rest: '45 to 60 s', lo: 1.02, hi: 1.04 },
-    { work: '4 min', rest: '60 s', lo: 1.01, hi: 1.03 },
-    { work: '5 min', rest: '60 s', lo: 1, hi: 1.02 },
-    { work: '6 min', rest: '60 s', lo: 1, hi: 1.01 },
-    { work: '8 min', rest: '60 to 90 s', lo: 0.99, hi: 1 },
-    { work: '10 min', rest: '60 to 90 s', lo: 0.98, hi: 1 }
-  ];
-  const COLORS = { easy: 'var(--easy)', thr: 'var(--thr)', hard: 'var(--hard)' };
 
   let unit = 'mi';
   let races = [];
@@ -382,15 +361,6 @@ permalink: /zone-finder/
     const vo2 = -4.6 + 0.182258 * v + 0.000104 * v * v;
     const pct = 0.8 + 0.1894393 * Math.exp(-0.01152 * min) + 0.2989558 * Math.exp(-0.19326 * min);
     return vo2 / pct;
-  }
-
-  function predictSpeed(vdot, distM) {
-    let lo = 60, hi = 36000;
-    for (let i = 0; i < 60; i++) {
-      const mid = (lo + hi) / 2;
-      if (calcVdot(distM, mid) > vdot) lo = mid; else hi = mid;
-    }
-    return distM / hi;
   }
 
   function speedAtVo2Fraction(vdot, fraction) {
@@ -618,16 +588,6 @@ permalink: /zone-finder/
     el('z-easy-pace').textContent = `slower than ${p1} ${u}`;
     el('z-thr-pace').textContent = `${p1} to ${p2} ${u}`;
     el('z-hard-pace').textContent = `faster than ${p2} ${u}`;
-
-    const s5k = predictSpeed(est.vdot, 5000);
-    const s10k = predictSpeed(est.vdot, 10000);
-    el('int-head').textContent = 'Pace ' + u;
-    el('int-body').innerHTML = INTERVALS.map(iv => {
-      const hi = Math.min(est.lt2.speed * iv.hi, iv.short ? (s5k + s10k) / 2 : s10k);
-      const lo = Math.min(est.lt2.speed * iv.lo, hi);
-      const range = fmtPace(lo) === fmtPace(hi) ? fmtPace(hi) : `${fmtPace(lo)} to ${fmtPace(hi)}`;
-      return `<tr><td><b>${iv.work}</b></td><td>${iv.rest}</td><td class="pace">${range}</td></tr>`;
-    }).join('');
   }
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
