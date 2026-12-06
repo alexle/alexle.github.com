@@ -301,21 +301,11 @@ permalink: /zone-finder/
   <p class="small">The same fast pace, run two ways. An illustration of lactate over time.</p>
 
   <p class="eyebrow">How it works</p>
-  <ol class="small">
-    <li>Each race gives a fitness number (VDOT, from the Daniels and Gilbert running formulas).</li>
-    <li>LT2 is the speed you hold at 86 % of that VDOT.</li>
-    <li>LT1 is 85 % of LT2 speed. Lab tests on 267 runners put it between 80 % and 90 % for about 7 of 10 runners (Donne 2024).</li>
-    <li>Threshold heart rate is your race average heart rate, adjusted for race length. Short races run above threshold heart rate and long races run below it.</li>
-    <li>LT1 heart rate is 90 % of threshold heart rate.</li>
-    <li>With several races, the best race sets your pace. Heart rate is the average over races of 8 minutes or more.</li>
-  </ol>
-
-  <p class="eyebrow">How sure is this?</p>
   <ul class="small">
-    <li>It is an estimate from races, not a lab test. The bands show where the real line most likely is.</li>
-    <li>Paces are for flat ground in normal weather. Use flat road or track races: this version does not correct for hills.</li>
-    <li>Heart rate reacts slowly. For reps shorter than a couple of minutes, use pace or feel.</li>
-    <li>Races longer than 100 minutes read slow. A race longer than 3.5 hours cannot set your pace.</li>
+    <li>Each race gives a fitness number (VDOT, from the Daniels and Gilbert formulas). Your best race sets LT2: the speed you can hold at 86 % of VDOT.</li>
+    <li>LT1 is 85 % of LT2 speed. Lab tests put it between 80 % and 90 % for 7 of 10 runners (Donne 2024).</li>
+    <li>Threshold heart rate is your race average heart rate, adjusted for race length. LT1 heart rate is 90 % of it.</li>
+    <li>It is an estimate, not a lab test. Use flat road or track races, because hills are not corrected.</li>
   </ul>
 </div>
 </div>
