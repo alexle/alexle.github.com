@@ -16,6 +16,10 @@ if echo "$body" | grep -q "Tags:"; then
 fi
 
 slug=$(echo "$ISSUE_TITLE" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -dc 'a-z0-9-')
+if [[ -z ${slug//-/} ]]; then
+  echo "Could not make a file name from the title '$ISSUE_TITLE'." >&2
+  exit 1
+fi
 filename="$POST_DATE-$slug.markdown"
 
 mkdir -p "$POST_DIRECTORY"
@@ -23,7 +27,8 @@ timestamp=${POST_TIMESTAMP:-$(date +"%Y-%m-%d %H:%M:%S")}
 
 {
   printf '%s\n' '---'
-  printf 'title: "%s"\n' "$ISSUE_TITLE"
+  title=${ISSUE_TITLE//\\/\\\\}
+  printf 'title: "%s"\n' "${title//\"/\\\"}"
   printf 'date: %s\n' "$timestamp"
   if [[ -n "$tags" ]]; then
     printf 'tags: %s\n' "$tags"
