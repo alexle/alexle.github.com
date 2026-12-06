@@ -11,23 +11,23 @@ permalink: /apps/
 
 A simple web app which calculates your pace per mile and total time for a given distance and time.
 
-### [Marathon Buddy](/marathon/)
-
-Pick a proven marathon plan, tweak it to your mileage, and get your full training schedule.
-
 ### [Lactate Threshold Finder](/zone-finder/)
 
 Estimate your LT1 and LT2 lactate thresholds from recent races, with a simulated lactate curve and training zones.
 
+### [Marathon Buddy](/marathon/)
+
+Pick a proven marathon plan, tweak it to your mileage, and get your full training schedule.
+
 ## Other
-
-### [Café au Le](/coffee/)
-
-Order a fresh coffee from Alex's home bar. He'll get a push notification and start brewing.
 
 ### [FIRE Calculator](/fire-calculator/)
 
 A calculator that projects when you can retire early based on your savings rate, asset allocation, and withdrawal strategy.
+
+### [Café au Le](/coffee/)
+
+Order a fresh coffee from Alex's home bar. He'll get a push notification and start brewing.
 
 ### [Regex Lab](/regex/)
 
