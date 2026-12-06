@@ -1,7 +1,7 @@
 ---
 layout: app
 title: "Lactate Threshold Finder"
-permalink: /zone-finder/
+permalink: /lactate-threshold/
 ---
 
 <!-- markdownlint-disable MD033 -->

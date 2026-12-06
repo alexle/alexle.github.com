@@ -11,7 +11,7 @@ permalink: /apps/
 
 A simple web app which calculates your pace per mile and total time for a given distance and time.
 
-### [Lactate Threshold Finder](/zone-finder/)
+### [Lactate Threshold Finder](/lactate-threshold/)
 
 Estimate your LT1 and LT2 lactate thresholds from recent races, with a simulated lactate curve and training zones.
 
