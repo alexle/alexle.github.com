@@ -434,6 +434,11 @@ permalink: /zone-finder/
     return sec > 0 ? sec : null;
   }
 
+  function formatTimeDigits(str) {
+    const d = str.replace(/\D/g, '').replace(/^0+(?=\d{3})/, '').slice(0, 6);
+    return d.replace(/\B(?=(\d{2})+$)/g, ':');
+  }
+
   function el(id) { return document.getElementById(id); }
 
   function addRace() {
@@ -477,6 +482,7 @@ permalink: /zone-finder/
             r.distM = input.value === 'custom' ? 'custom' : Number(input.value);
             div.querySelector('.custom-dist').style.display = r.distM === 'custom' ? 'flex' : 'none';
           } else {
+            if (k === 'time') input.value = formatTimeDigits(input.value);
             r[k] = input.value;
           }
           update();
