@@ -435,7 +435,7 @@ permalink: /zone-finder/
   }
 
   function formatTimeDigits(str) {
-    const d = str.replace(/\D/g, '').replace(/^0+(?=\d{3})/, '').slice(0, 6);
+    const d = str.replace(/\D/g, '').slice(0, 6);
     return d.replace(/\B(?=(\d{2})+$)/g, ':');
   }
 
