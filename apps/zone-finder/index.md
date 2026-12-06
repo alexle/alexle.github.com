@@ -323,6 +323,7 @@ permalink: /zone-finder/
   const LT2_BAND = 0.03;
   const LT2_BAND_LONG_ONLY = 0.1;
   const HR_FACTOR_BY_MIN = [[8, 1.05], [17, 1.045], [35, 1.025], [60, 1], [90, 0.985], [180, 0.95], [300, 0.92]];
+  const COLORS = { easy: 'var(--easy)', thr: 'var(--thr)', hard: 'var(--hard)' };
 
   let unit = 'mi';
   let races = [];
