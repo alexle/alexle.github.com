@@ -24,7 +24,7 @@ jobs:
           BODY="$ISSUE_BODY"
 
           if [ -z "$(echo "$BODY" | tr -d '[:space:]')" ]; then
-            echo "error=empty" >> $GITHUB_OUTPUT
+            echo "error=empty" >> "$GITHUB_OUTPUT"
             echo "Issue body is empty — skipping post creation."
             exit 0
           fi
@@ -39,7 +39,7 @@ jobs:
           SLUG=${FILENAME#"$DATE-"}
           SLUG=${SLUG%.markdown}
 
-          echo "slug=${SLUG}" >> $GITHUB_OUTPUT
+          echo "slug=${SLUG}" >> "$GITHUB_OUTPUT"
 
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
