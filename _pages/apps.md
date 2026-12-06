@@ -24,3 +24,7 @@ Pick a proven marathon plan, tweak it to your mileage, and get your full trainin
 ### [Regex Lab](/regex/)
 
 Test regular expressions with live matching, capture groups, and a quick reference guide.
+
+### [Zone Finder](/zone-finder/)
+
+Estimate your LT1 and LT2 lactate thresholds from recent races, with a simulated lactate curve, training zones, and threshold interval paces.
