@@ -203,12 +203,7 @@ permalink: /zone-finder/
   .zf .zone-pace { font-size: 0.95rem; }
   .zf .zone p { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
 
-  .zf table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .zf th { color: var(--muted); font-weight: 400; text-align: left; padding: 0 0 0.4rem; font-size: 0.8rem; }
-  .zf td { padding: 0.4rem 0; border-top: 1px solid var(--border); }
-  .zf .c-easy { color: var(--easy); }
   .zf .c-thr { color: var(--thr); }
-  .zf .c-hard { color: var(--hard); }
   .zf .small { font-size: 0.85rem; color: var(--muted); }
   .zf #illus { display: block; width: 100%; max-width: 640px; margin: 0.5rem 0; }
 
@@ -304,17 +299,6 @@ permalink: /zone-finder/
     <text x="20" y="226" fill="var(--muted)" font-size="14" letter-spacing="3">TIME →</text>
   </svg>
   <p class="small">The same fast pace, run two ways. An illustration of lactate over time.</p>
-
-  <p class="eyebrow">Other scales</p>
-  <h3>The same two lines on other scales</h3>
-  <table>
-    <thead><tr><th>Scale</th><th class="c-easy">Easy</th><th class="c-thr">Threshold</th><th class="c-hard">Hard</th></tr></thead>
-    <tbody>
-      <tr><td>3 zones</td><td>Zone 1</td><td>Zone 2</td><td>Zone 3</td></tr>
-      <tr><td>5 zones (Norwegian)</td><td>Zones 1 and 2</td><td>Zone 3</td><td>Zones 4 and 5</td></tr>
-    </tbody>
-  </table>
-  <p class="small">"Zone 2" is easy running on the 5-zone scale and threshold running on the 3-zone scale. Check which scale a plan uses. Watch zones set from a percentage of max heart rate are a different scale again and often do not match these lines.</p>
 
   <p class="eyebrow">How it works</p>
   <ol class="small">
