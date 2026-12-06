@@ -2,6 +2,8 @@
 
 All apps are self-contained single-file Jekyll pages at `apps/{name}/index.md` using vanilla JS, scoped CSS variables, and the `app` layout.
 
+Running time and pace inputs use `type="text" inputmode="numeric" data-time` and `{% include time-input.html %}`, which inserts colons as digits are typed (`2145` shows `21:45`).
+
 ## Café au Le
 
 Coffee ordering app with push notifications via [ntfy.sh](https://ntfy.sh).

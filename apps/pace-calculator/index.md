@@ -141,7 +141,7 @@ permalink: /pace-calculator/
   <label>Time</label>
   <div class="inputs">
     <div class="time-inputs">
-      <input type="text" inputmode="numeric" id="time" placeholder="h:mm:ss">
+      <input type="text" inputmode="numeric" id="time" data-time placeholder="h:mm:ss">
     </div>
   </div>
 </div>
@@ -150,7 +150,7 @@ permalink: /pace-calculator/
   <label>Pace</label>
   <div class="inputs">
     <div class="time-inputs">
-      <input type="text" inputmode="numeric" id="pace" placeholder="m:ss">
+      <input type="text" inputmode="numeric" id="pace" data-time placeholder="m:ss">
     </div>
     <span class="unit-label" id="pace-unit">/ mi</span>
   </div>
@@ -194,6 +194,7 @@ permalink: /pace-calculator/
 </div>
 </div>
 
+{% include time-input.html %}
 <script>
   let unit = 'mi';
   const KM_PER_MI = 1.609344;
@@ -287,11 +288,6 @@ permalink: /pace-calculator/
       const presetDist = presets[b.textContent];
       b.classList.toggle('selected', presetDist && Math.abs(distVal - presetDist) < 0.01);
     });
-  }
-
-  function formatTimeDigits(str) {
-    const d = str.replace(/\D/g, '').slice(0, 6);
-    return d.replace(/\B(?=(\d{2})+$)/g, ':');
   }
 
   function getSeconds(id) {
@@ -443,11 +439,6 @@ permalink: /pace-calculator/
     document.getElementById('error').style.display = 'none';
     document.querySelectorAll('.presets button').forEach(b => b.classList.remove('selected'));
   }
-
-  ['time', 'pace'].forEach(id => {
-    const input = document.getElementById(id);
-    input.addEventListener('input', () => { input.value = formatTimeDigits(input.value); });
-  });
 
   // Allow Enter key to trigger calculation
   document.addEventListener('keydown', function(e) {

@@ -1,0 +1,7 @@
+<script>
+  document.addEventListener('input', function (e) {
+    if (!e.target.matches('[data-time]')) return;
+    const d = e.target.value.replace(/\D/g, '').slice(0, 6);
+    e.target.value = d.replace(/\B(?=(\d{2})+$)/g, ':');
+  }, true);
+</script>
