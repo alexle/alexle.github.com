@@ -88,6 +88,7 @@ jobs:
           commit-message: Replace broken links with archive.org versions
           title: Fix broken links with archive.org
           body-path: ./lychee/summary.md
+          add-paths: _posts/**
           branch: fix/broken-links
           delete-branch: true
           labels: bug, documentation
