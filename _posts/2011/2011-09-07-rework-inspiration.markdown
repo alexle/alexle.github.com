@@ -36,5 +36,5 @@ Some may argue they don't have enough time at that moment. That there will be a 
 
 So take action. And don't let inspiration go to waste.
 
-[1]: http://www.amazon.com/Rework-Jason-Fried/dp/0307463745
+[1]: https://web.archive.org/web/http://www.amazon.com/Rework-Jason-Fried/dp/0307463745
 [2]: http://37signals.com/
