@@ -58,4 +58,4 @@ Pick a random topic string (e.g. `cafe-au-le-x7k9m2p`) and use it in both steps 
    ---
    ```
 
-3. Add the app to `_pages/apps.md`
+3. Add the app to `_pages/apps.md` under **Running** or **Other**
