@@ -6,7 +6,7 @@ on:
 
 jobs:
   create-post:
-    if: github.event.label.name == 'new-post' || contains(github.event.issue.labels.*.name, 'new-post')
+    if: github.event.label.name == 'new-post'
     runs-on: ubuntu-latest
     permissions:
       contents: write
