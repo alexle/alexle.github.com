@@ -1,0 +1,86 @@
+name: add-thing
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  add-thing:
+    if: github.event.label.name == 'add-thing' && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add entry to _data/things.yml
+        id: entry
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          THINGS_FILE: _data/things.yml
+        run: |
+          CATEGORIES=$(sed -n 's/^filters: \[\(.*\)\]$/\1/p' _pages/things.html)
+          export CATEGORIES
+          scripts/issue-to-thing.sh | tee -a "$GITHUB_OUTPUT"
+
+      - name: Download and compress photo
+        if: steps.entry.outputs.image_url != ''
+        env:
+          IMAGE_URL: ${{ steps.entry.outputs.image_url }}
+          IMAGE_PATH: ${{ steps.entry.outputs.image_path }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick libheif-examples > /dev/null
+          src="$RUNNER_TEMP/photo"
+          curl -fsSL "$IMAGE_URL" -o "$src"
+          if file --mime-type -b "$src" | grep -qi heic; then
+            heif-convert "$src" "$src.jpg" > /dev/null
+            src="$src.jpg"
+          fi
+          convert "$src" -auto-orient -resize '800x800>' -background white -alpha remove -alpha off -strip -quality 80 "$IMAGE_PATH"
+          identify "$IMAGE_PATH"
+
+      - name: Check things.yml parses
+        run: ruby -ryaml -e 'YAML.load_file("_data/things.yml")'
+
+      - name: Commit and push
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          IMAGE_PATH: ${{ steps.entry.outputs.image_path }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add _data/things.yml ${IMAGE_PATH:+"$IMAGE_PATH"}
+          git commit -m "Add thing: $ISSUE_TITLE"
+          git push
+
+      - name: Deploy site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Comment and close
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              ...context.issue,
+              body: 'Added. It will show on https://alexanderle.com/things/ after the deploy finishes.'
+            });
+            await github.rest.issues.update({ ...context.issue, state: 'closed' });
+
+      - name: Comment on failure
+        if: failure()
+        uses: actions/github-script@v7
+        env:
+          ERROR: ${{ steps.entry.outputs.error }}
+        with:
+          script: |
+            const reason = process.env.ERROR || 'See the workflow log.';
+            await github.rest.issues.createComment({
+              ...context.issue,
+              body: `Not added. ${reason}\n\nEdit the issue, then remove and re-add the \`add-thing\` label.`
+            });

@@ -33,12 +33,13 @@ Post filenames must use `YYYY-MM-DD-kebab-case-title.markdown` or the `.md` exte
 
 The [deployment workflow](.github/workflows/deploy.yml) builds pull requests and deploys `main` to GitHub Pages.
 
-GitHub Issues support mobile publishing through two workflows:
+GitHub Issues support mobile publishing through these workflows:
 
 - Apply `new-post` to publish an issue body immediately.
 - Apply `draft` to save the issue body in `_drafts/`.
 - Apply `publish` to publish the draft associated with that issue.
 - Add `Tags: tag1, tag2` on its own line to set post tags.
+- Open an issue from the **Add thing** template to add an item to `/things/`. The title is the name. Attach one photo; the workflow resizes and compresses it. See [add-thing.yml](.github/workflows/add-thing.yml).
 
 See [create-post-from-issue.yml](.github/workflows/create-post-from-issue.yml) and [draft-post-from-issue.yml](.github/workflows/draft-post-from-issue.yml) for lifecycle details.
 

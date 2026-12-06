@@ -1,0 +1,21 @@
+# Header comment.
+
+- name: Garmin Venu 4
+  category: Running
+  url: https://www.garmin.com/en-US/p/1614061/
+  image: /assets/things/garmin-venu-4.jpg
+
+- name: Shokz OpenDots 2
+  category: Running
+
+- name: FlipBelt Half Tight
+  category: Running
+  url: https://flipbelt.com
+  image: /assets/things/flipbelt-half-tight.jpg
+  fill: true
+
+- name: Die With Zero
+  category: Books
+
+- name: "Hario Switch: V60"
+  category: Tech

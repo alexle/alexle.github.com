@@ -2,6 +2,7 @@
 # category: Running, Tech, Clothing, Hobbies, or Books (set in _pages/things.html filters).
 # image: any product photo in assets/things/; white backgrounds blend into the tile.
 # fill: true makes a photo with a real background fill the tile edge to edge.
+# From a phone: open a GitHub issue with the Add thing template.
 
 - name: Adidas Adios Pro 4
   category: Running
