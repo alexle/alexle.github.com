@@ -568,7 +568,7 @@ permalink: /zone-finder/
       const parts = [`<span>Pace <b>${fmtPace(row.speed)}</b> /${unit}</span>`];
       if (input.hr) parts.push(`<span>Heart rate <b>${Math.round(input.hr)}</b></span>`);
       parts.push(`<span>This race alone: threshold <b>${fmtPace(row.lt2)}</b></span>`);
-      if (est.ok && row.id === est.bestId) parts.push('<span class="best">Sets your zones</span>');
+      if (est.ok && row.id === est.bestId) parts.push('<span class="best">Best race, sets your paces</span>');
       row.flags.forEach(f => parts.push(`<span class="race-flag">${f}</span>`));
       el('stats-' + row.id).innerHTML = parts.join('');
     });
@@ -719,7 +719,7 @@ permalink: /zone-finder/
         const label = distLabel(r.distM);
         const diff = (row.speed / G.j - 1) * 100;
         const rel = Math.abs(diff) < 0.5 ? 'right at your threshold' : `${Math.abs(diff).toFixed(0)} % ${diff > 0 ? 'faster' : 'slower'} than your threshold`;
-        G.points.push({ v: row.speed, color: '#eceff4', title: label, main: `${label} in ${fmtTime(r.timeS)}`, body: `${fmtPace(row.speed)} /${unit}, ${rel}.${row.id === est.bestId ? ' This race sets your zones.' : ''}${row.usable ? '' : ' Not used for your pace.'}` });
+        G.points.push({ v: row.speed, color: '#eceff4', title: label, main: `${label} in ${fmtTime(r.timeS)}`, body: `${fmtPace(row.speed)} /${unit}, ${rel}.${row.id === est.bestId ? ' Best race, sets your paces.' : ''}${row.usable ? '' : ' Not used for your pace.'}` });
         raceMarks += `<circle cx="${x}" cy="${y}" r="${row.id === est.bestId ? 7 : 5}" fill="var(--bg)" stroke="#eceff4" stroke-width="2" opacity="${row.usable ? 1 : 0.5}"/>` +
           `<circle cx="${x}" cy="${y}" r="2.5" fill="#eceff4"/>`;
         if (x - lastLabelX >= 44 && Math.abs(x - G.X(G.j)) > 26) {
