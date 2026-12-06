@@ -11,6 +11,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
@@ -46,6 +47,12 @@ jobs:
           git add "_posts/$YEAR/$FILENAME"
           git commit -m "Add new post: $ISSUE_TITLE"
           git push
+
+      - name: Deploy site
+        if: steps.create-post.outputs.error != 'empty'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Comment on issue (empty body)
         if: steps.create-post.outputs.error == 'empty'

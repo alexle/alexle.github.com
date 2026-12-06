@@ -75,6 +75,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
@@ -106,6 +107,12 @@ jobs:
           git add -A
           git commit -m "Publish draft: $FILENAME"
           git push
+
+      - name: Deploy site
+        if: steps.publish.outputs.error != 'not_found'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Comment on issue (not found)
         if: steps.publish.outputs.error == 'not_found'
