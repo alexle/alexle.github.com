@@ -52,10 +52,11 @@
   url: https://www.apple.com/ipad-mini/
   image: /assets/things/ipad-mini.png
 
-- name: iPhone Duo
+- name: iPhone Air
   category: Tech
-  url: https://www.apple.com/iphone-duo/
-  image: /assets/things/iphone-duo.png
+  url: https://www.apple.com/iphone-air/
+  image: /assets/things/iphone-air.png
+  fill: true
 
 - name: Instinct AI
   category: Tech
