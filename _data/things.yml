@@ -58,11 +58,6 @@
   image: /assets/things/iphone-air.png
   fill: true
 
-- name: Instinct AI
-  category: Tech
-  url: https://instinct.com
-  image: /assets/things/instinct-ai.png
-
 - name: Laifen P3 Pro Electric Shaver
   category: Tech
   url: https://www.laifentech.com/pages/p3-pro-electric-shaver
